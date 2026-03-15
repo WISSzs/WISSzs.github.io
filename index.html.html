@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luis Eduardo Muñoz Avila — Portafolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crema: #faf7f2;
+      --crema2: #f3ede3;
+      --crema3: #ece3d6;
+      --blanco: #ffffff;
+      --oro: #b8922a;
+      --oro2: #d4a843;
+      --oro3: #e8c97a;
+      --oro-claro: #f7edd8;
+      --texto: #1a1614;
+      --texto2: #4a4540;
+      --muted: #9a9088;
+      --borde: rgba(184,146,42,0.18);
+      --borde2: rgba(184,146,42,0.4);
+      --sombra: rgba(100,80,40,0.08);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CURSOR PERSONALIZADO ── */
+    .cursor {
+      position: fixed; width: 8px; height: 8px;
+      background: var(--oro); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: width .2s, height .2s;
+    }
+    .cursor-ring {
+      position: fixed; width: 30px; height: 30px;
+      border: 1.5px solid var(--oro2); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: all .12s ease;
+    }
+
+    /* ── BARRA LATERAL ── */
+    .side-bar {
+      position: fixed; left: 2rem; top: 50%;
+      transform: translateY(-50%);
+      display: flex; flex-direction: column;
+      align-items: center; gap: 1rem; z-index: 50;
+    }
+    .side-bar-line { width: 1px; height: 70px; background: linear-gradient(to bottom, transparent, var(--oro2), transparent); }
+    .side-bar-text {
+      font-size: .55rem; font-weight: 500; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 5rem 1.5rem 7rem;
+      background: rgba(250,247,242,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--borde);
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--oro);
+    }
+    .logo span { color: var(--texto); font-weight: 300; }
+
+    nav { display: flex; gap: 0; }
+    nav button {
+      background: none; border: none; cursor: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .62rem; font-weight: 500; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--muted);
+      padding: .45rem 1rem; position: relative;
+      transition: color .3s;
+    }
+    nav button::after {
+      content: ''; position: absolute; bottom: 0;
+      left: 50%; right: 50%; height: 1px;
+      background: var(--oro); transition: left .3s, right .3s;
+    }
+    nav button:hover::after, nav button.active::after { left: 1rem; right: 1rem; }
+    nav button:hover, nav button.active { color: var(--oro); }
+
+    .page { display:none; }
+    .page.active { display:block; animation: pgIn .45s ease both; }
+    @keyframes pgIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ══════════════════════════
+       HÉROE
+    ══════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 0 5rem 4rem 7rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Textura sutil de fondo */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: repeating-linear-gradient(
+        -45deg, transparent, transparent 60px,
+        rgba(184,146,42,.025) 60px, rgba(184,146,42,.025) 61px
+      );
+    }
+
+    /* Manchas de luz decorativas */
+    .hero-glow-1 {
+      position: absolute; right: 0; top: 10%;
+      width: 550px; height: 550px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,201,122,.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute; left: 30%; bottom: 0;
+      width: 400px; height: 300px;
+      background: radial-gradient(ellipse, rgba(184,146,42,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Ornamento superior */
+    .hero-ornament {
+      position: absolute; top: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: .85rem; opacity: .4;
+    }
+    .orn-line { width: 50px; height: 1px; background: var(--oro2); }
+    .orn-diamond { width: 5px; height: 5px; background: var(--oro); transform: rotate(45deg); }
+
+    .hero-content {
+      display: flex; flex-direction: column;
+      justify-content: center; padding-top: 7rem;
+    }
+
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2rem;
+      animation: fadeUp .8s ease both;
+    }
+    .ey-line { width: 36px; height: 1px; background: var(--oro); }
+    .ey-text {
+      font-size: .58rem; font-weight: 600; letter-spacing: .28em;
+      text-transform: uppercase; color: var(--oro);
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300; line-height: .9;
+      letter-spacing: -.02em;
+      animation: fadeUp .8s .1s ease both;
+    }
+    .name-first {
+      display: block; font-size: clamp(4rem,10vw,8rem);
+      color: var(--texto);
+    }
+    .name-last {
+      display: block; font-size: clamp(4rem,10vw,8rem);
+      color: var(--oro); font-style: italic;
+    }
+    .name-surname {
+      display: block; font-size: clamp(1.4rem,3.5vw,2.8rem);
+      color: var(--texto2); font-weight: 300;
+      letter-spacing: .08em; margin-top: .2em;
+    }
+
+    .hero-sep {
+      display: flex; align-items: center; gap: 1.5rem;
+      margin: 2.25rem 0;
+      animation: fadeUp .8s .2s ease both;
+    }
+    .sep-line { flex: 0 0 70px; height: 1px; background: linear-gradient(to right, var(--oro), transparent); }
+    .sep-text {
+      font-size: .7rem; font-weight: 300;
+      color: var(--muted); font-style: italic; letter-spacing: .08em;
+    }
+
+    .hero-desc {
+      font-size: .78rem; font-weight: 300; line-height: 2;
+      color: var(--texto2); max-width: 460px;
+      animation: fadeUp .8s .25s ease both;
+    }
+    .hero-desc strong { color: var(--texto); font-weight: 500; }
+
+    .hero-btns {
+      display: flex; gap: 1.25rem; margin-top: 2.75rem;
+      animation: fadeUp .8s .3s ease both;
+    }
+    .btn-oro {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .62rem; font-weight: 600;
+      letter-spacing: .2em; text-transform: uppercase;
+      background: var(--oro); color: var(--blanco);
+      border: none; padding: .95rem 2.25rem;
+      cursor: none; position: relative; overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .btn-oro::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--oro2); opacity: 0; transition: opacity .3s;
+    }
+    .btn-oro:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(184,146,42,.25); }
+    .btn-oro:hover::before { opacity: 1; }
+    .btn-oro span { position: relative; z-index: 1; }
+
+    .btn-ghost {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .62rem; font-weight: 500;
+      letter-spacing: .2em; text-transform: uppercase;
+      background: transparent; color: var(--oro);
+      border: 1.5px solid var(--borde2);
+      padding: .95rem 2.25rem; cursor: none;
+      transition: background .3s, border-color .3s;
+    }
+    .btn-ghost:hover { background: var(--oro-claro); border-color: var(--oro); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; padding-top: 2.75rem;
+      border-top: 1px solid var(--borde);
+      animation: fadeUp .8s .38s ease both;
+    }
+    .hst-n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 600; color: var(--oro); line-height: 1;
+    }
+    .hst-l {
+      font-size: .58rem; font-weight: 500; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--muted); margin-top: .25rem;
+    }
+
+    @keyframes fadeUp {
+      from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)}
+    }
+
+    /* ══════════════════════════
+       TRABAJOS
+    ══════════════════════════ */
+    .trabajos-page { padding: 7rem 5rem 6rem 7rem; }
+
+    .page-hdr {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3.5rem; padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--borde);
+      position: relative;
+    }
+    .page-hdr::after {
+      content: ''; position: absolute; bottom: -1px; left: 0;
+      width: 50px; height: 1.5px; background: var(--oro);
+    }
+    .page-label {
+      font-size: .58rem; font-weight: 600; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--oro); margin-bottom: .45rem;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 300; color: var(--texto); line-height: 1;
+    }
+    .page-title em { font-style: italic; color: var(--oro); }
+    .page-big-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5.5rem; font-weight: 600;
+      color: rgba(184,146,42,.1); line-height: 1;
+    }
+
+    /* Lista editorial de trabajos */
+    .tlist { display: flex; flex-direction: column; }
+
+    .trow {
+      display: grid;
+      grid-template-columns: 56px 1fr 28px;
+      gap: 2rem; align-items: center;
+      padding: 2rem 1.5rem;
+      border-bottom: 1px solid var(--borde);
+      position: relative;
+      transition: background .3s, padding .3s;
+      cursor: none;
+    }
+    .trow::before {
+      content: ''; position: absolute;
+      bottom: -1px; left: 0; right: 0; height: 1px;
+      background: var(--oro); transform: scaleX(0);
+      transform-origin: left; transition: transform .45s ease;
+    }
+    .trow:hover { background: rgba(184,146,42,.03); padding-left: 2.5rem; }
+    .trow:hover::before { transform: scaleX(1); }
+
+    .trow-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--oro); opacity: .6; align-self: flex-start; padding-top: .15rem;
+    }
+    .trow-body {}
+    .trow-cat {
+      font-size: .56rem; font-weight: 600; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--oro);
+      margin-bottom: .45rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .trow-cat::before { content:'◆'; font-size:.38rem; }
+    .trow-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem; font-weight: 400; line-height: 1.2;
+      color: var(--texto); margin-bottom: .55rem;
+      transition: color .3s;
+    }
+    .trow:hover .trow-title { color: var(--oro); }
+    .trow-desc {
+      font-size: .74rem; font-weight: 300; color: var(--muted);
+      line-height: 1.8; max-width: 580px;
+    }
+    .trow-tags {
+      display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .8rem;
+    }
+    .trow-tag {
+      font-size: .55rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; padding: 3px 9px;
+      border: 1px solid var(--borde); color: var(--muted);
+      transition: border-color .2s, color .2s;
+    }
+    .trow:hover .trow-tag { border-color: var(--borde2); color: var(--oro); }
+
+    .trow-arr {
+      font-size: 1.1rem; color: var(--borde2);
+      transition: color .3s, transform .3s; align-self: center;
+    }
+    .trow:hover .trow-arr { color: var(--oro); transform: translateX(5px); }
+
+    /* ══════════════════════════
+       SOBRE MÍ
+    ══════════════════════════ */
+    .sobre-page { padding: 7rem 5rem 6rem 7rem; }
+
+    .sobre-layout {
+      display: grid; grid-template-columns: 1fr 360px;
+      gap: 5rem; margin-top: 3rem;
+    }
+
+    .sobre-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem; font-weight: 300; font-style: italic;
+      line-height: 1.55; color: var(--texto);
+      border-left: 2px solid var(--oro);
+      padding-left: 2rem; margin-bottom: 2.5rem;
+    }
+    .sobre-p {
+      font-size: .8rem; font-weight: 300; line-height: 2;
+      color: var(--texto2); margin-bottom: 1.5rem;
+    }
+    .sobre-p strong { color: var(--texto); font-weight: 500; }
+    .sobre-p span { color: var(--oro); font-weight: 400; }
+
+    .skills-block { margin-top: 2.5rem; }
+    .skills-lbl {
+      font-size: .56rem; font-weight: 600; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--oro);
+      margin-bottom: 1.1rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .skills-lbl::after { content:''; flex:1; height:1px; background: var(--borde); }
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .sk {
+      font-size: .62rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; padding: .5rem 1.1rem;
+      border: 1px solid var(--borde); color: var(--texto2);
+      background: var(--blanco);
+      transition: all .25s; position: relative; overflow: hidden;
+    }
+    .sk::before {
+      content:''; position:absolute; inset:0;
+      background: var(--oro-claro); transform: translateX(-101%);
+      transition: transform .3s;
+    }
+    .sk:hover { border-color: var(--oro); color: var(--oro); }
+    .sk:hover::before { transform: translateX(0); }
+    .sk span { position: relative; z-index:1; }
+
+    /* Panel derecho */
+    .side-panel {}
+    .info-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      padding: 2rem; margin-bottom: .75rem;
+      box-shadow: 0 4px 24px var(--sombra);
+      position: relative;
+    }
+    .info-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(to right, var(--oro), var(--oro3), transparent);
+    }
+    .info-lbl {
+      font-size: .54rem; font-weight: 600; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--oro); margin-bottom: 1.25rem;
+    }
+    .dato { display: flex; justify-content: space-between; align-items: baseline;
+      padding: .65rem 0; border-bottom: 1px solid rgba(184,146,42,.1); font-size: .75rem; }
+    .dato:last-child { border-bottom: none; padding-bottom: 0; }
+    .dato-l { color: var(--muted); font-weight: 300; }
+    .dato-v { color: var(--texto); font-weight: 400; text-align: right; font-size: .72rem; }
+    .dato-v.gold { color: var(--oro); font-weight: 500; }
+
+    /* Monograma decorativo */
+    .monogram {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-top: none;
+      text-align: center; padding: 2rem 1rem;
+      box-shadow: 0 4px 24px var(--sombra);
+    }
+    .monogram-inner {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 300; font-style: italic;
+      color: var(--oro); opacity: .3; letter-spacing: .15em; line-height: 1;
+    }
+    .monogram-sub {
+      font-size: .52rem; font-weight: 500; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--muted);
+      margin-top: .5rem;
+    }
+
+    /* Florecita ornamental entre secciones */
+    .ornamental-div {
+      text-align: center; padding: .75rem 0;
+      display: flex; align-items: center; gap: 1rem;
+      margin: 2rem 0;
+    }
+    .ornamental-div::before, .ornamental-div::after {
+      content: ''; flex: 1; height: 1px; background: var(--borde);
+    }
+    .ornamental-div span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; color: var(--oro); opacity: .6;
+      letter-spacing: .3em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--borde);
+      padding: 1.75rem 5rem 1.75rem 7rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--blanco); position: relative;
+    }
+    footer::before {
+      content: ''; position: absolute; top: -1px; left: 7rem;
+      width: 40px; height: 1.5px; background: var(--oro);
+    }
+    footer p { font-size: .62rem; font-weight: 300; color: var(--muted); letter-spacing: .06em; }
+    .footer-sig {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 600; font-style: italic;
+      color: var(--oro); letter-spacing: .1em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      .side-bar { display:none; }
+      header { padding:1.25rem 1.5rem; }
+      .hero { padding:0 1.5rem 3rem; }
+      .hero-name .name-first, .hero-name .name-last { font-size:3.2rem; }
+      .trabajos-page,.sobre-page { padding:5rem 1.5rem 3rem; }
+      .trow { grid-template-columns:36px 1fr 20px; gap:1rem; padding:1.5rem .5rem; }
+      .sobre-layout { grid-template-columns:1fr; gap:2rem; }
+      footer { padding:1.5rem; flex-direction:column; gap:.5rem; }
+      .cursor,.cursor-ring { display:none; }
+      body { cursor:auto; }
+      nav button, .btn-oro, .btn-ghost { cursor:pointer; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+
+<div class="side-bar">
+  <div class="side-bar-line"></div>
+  <div class="side-bar-text">Portafolio · 2025</div>
+  <div class="side-bar-line"></div>
+</div>
+
+<header>
+  <div class="logo">Luis <span>Eduardo</span></div>
+  <nav>
+    <button class="active" onclick="showPage('inicio',this)">Inicio</button>
+    <button onclick="showPage('trabajos',this)">Trabajos</button>
+    <button onclick="showPage('sobre-mi',this)">Sobre mí</button>
+  </nav>
+</header>
+
+<!-- ═══════ INICIO ═══════ -->
+<div id="page-inicio" class="page active">
+  <section class="hero">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-ornament">
+      <div class="orn-line"></div><div class="orn-diamond"></div><div class="orn-line"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="ey-line"></div>
+        <div class="ey-text">Portafolio Digital · Primer Corte · 2025</div>
+      </div>
+
+      <div class="hero-name">
+        <span class="name-first">Luis</span>
+        <span class="name-last">Eduardo</span>
+        <span class="name-surname">Muñoz Avila</span>
+      </div>
+
+      <div class="hero-sep">
+        <div class="sep-line"></div>
+        <div class="sep-text">Desarrollo de Sistemas Digitales y Multimedia — UTS</div>
+      </div>
+
+      <div class="hero-desc">
+        Estudiante de la <strong>Universidad de Tecnología de Santander</strong>,
+        explorando y dominando las herramientas tecnológicas del mundo actual.
+        Este portafolio es evidencia de ese aprendizaje.
+      </div>
+
+      <div class="hero-btns">
+        <button class="btn-oro" onclick="showPage('trabajos', document.querySelectorAll('nav button')[1])">
+          <span>Ver trabajos</span>
+        </button>
+        <button class="btn-ghost" onclick="showPage('sobre-mi', document.querySelectorAll('nav button')[2])">
+          Sobre mí
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div><div class="hst-n">05</div><div class="hst-l">Proyectos</div></div>
+      <div><div class="hst-n">I</div><div class="hst-l">Corte</div></div>
+      <div><div class="hst-n">2025</div><div class="hst-l">Año académico</div></div>
+      <div><div class="hst-n">UTS</div><div class="hst-l">Institución</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════ TRABAJOS ═══════ -->
+<div id="page-trabajos" class="page">
+  <div class="trabajos-page">
+    <div class="page-hdr">
+      <div>
+        <div class="page-label">Primer corte · 2025</div>
+        <div class="page-title">Mis <em>Trabajos</em></div>
+      </div>
+      <div class="page-big-num">05</div>
+    </div>
+
+    <div class="tlist">
+
+      <div class="trow">
+        <div class="trow-num">01</div>
+        <div class="trow-body">
+          <div class="trow-cat">Adobe Illustrator &nbsp;·&nbsp; Identidad Visual</div>
+          <div class="trow-title">Reflexión sobre los fundamentos de contenidos digitales y multimediales</div>
+          <div class="trow-desc">Creación de identidad visual para una marca ficticia. Proceso de bocetado, vectorización y aplicación de paleta de colores corporativa usando herramientas de diseño vectorial profesional.</div>
+          <div class="trow-tags">
+            <span class="trow-tag">Illustrator</span>
+            <span class="trow-tag">Vectores</span>
+            <span class="trow-tag">Branding</span>
+          </div>
+        </div>
+        <div class="trow-arr">→</div>
+      </div>
+
+      <div class="trow">
+        <div class="trow-num">02</div>
+        <div class="trow-body">
+          <div class="trow-cat">PowerPoint &nbsp;·&nbsp; Análisis y Fundamentos</div>
+          <div class="trow-title">Vídeo Introductorio: Desarrollo de Contenidos Digitales</div>
+          <div class="trow-desc">Visualización del video introductorio, identificación de ideas clave sobre el diseño de contenidos digitales y análisis de su importancia e impacto en la educación contemporánea.</div>
+          <div class="trow-tags">
+            <span class="trow-tag">PowerPoint</span>
+            <span class="trow-tag">Análisis</span>
+            <span class="trow-tag">Fundamentos</span>
+          </div>
+        </div>
+        <div class="trow-arr">→</div>
+      </div>
+
+      <div class="trow">
+        <div class="trow-num">03</div>
+        <div class="trow-body">
+          <div class="trow-cat">Canva &nbsp;·&nbsp; Cap Cut &nbsp;·&nbsp; Multimedia</div>
+          <div class="trow-title">Matriz de Planeación + Infografía Interactiva + Video Educativo</div>
+          <div class="trow-desc">Diseño de una matriz de planeación, creación de infografía interactiva y producción de un video educativo corto para explicar un concepto mediante recursos digitales y multimedia.</div>
+          <div class="trow-tags">
+            <span class="trow-tag">Canva</span>
+            <span class="trow-tag">Cap Cut</span>
+            <span class="trow-tag">Infografía</span>
+            <span class="trow-tag">Video</span>
+          </div>
+        </div>
+        <div class="trow-arr">→</div>
+      </div>
+
+      <div class="trow">
+        <div class="trow-num">04</div>
+        <div class="trow-body">
+          <div class="trow-cat">Canva &nbsp;·&nbsp; IA Generativa</div>
+          <div class="trow-title">Presentación: Inteligencia Artificial Generativa sobre Sostenibilidad</div>
+          <div class="trow-desc">Diseño y creación de recursos educativos digitales para explicar conceptos de IA aplicada a la sostenibilidad, utilizando herramientas visuales, multimedia y generación con inteligencia artificial.</div>
+          <div class="trow-tags">
+            <span class="trow-tag">Canva</span>
+            <span class="trow-tag">IA Generativa</span>
+            <span class="trow-tag">Multimedia</span>
+          </div>
+        </div>
+        <div class="trow-arr">→</div>
+      </div>
+
+      <div class="trow">
+        <div class="trow-num">05</div>
+        <div class="trow-body">
+          <div class="trow-cat">Scratch &nbsp;·&nbsp; Programación Visual</div>
+          <div class="trow-title">Explorando los Fundamentos de Scratch</div>
+          <div class="trow-desc">Investigación de los conceptos básicos de Scratch y elaboración de un mapa conceptual con sus fundamentos. Introducción a la programación visual y a la lógica computacional creativa.</div>
+          <div class="trow-tags">
+            <span class="trow-tag">Scratch</span>
+            <span class="trow-tag">Programación Visual</span>
+            <span class="trow-tag">Lógica Computacional</span>
+          </div>
+        </div>
+        <div class="trow-arr">→</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ SOBRE MÍ ═══════ -->
+<div id="page-sobre-mi" class="page">
+  <div class="sobre-page">
+    <div class="page-hdr">
+      <div>
+        <div class="page-label">Quién soy</div>
+        <div class="page-title">Sobre <em>mí</em></div>
+      </div>
+    </div>
+
+    <div class="sobre-layout">
+      <div>
+        <div class="sobre-quote">
+          "Aprendiendo a dominar las herramientas<br>del mundo digital, un proyecto a la vez."
+        </div>
+
+        <div class="sobre-p">
+          Soy <strong>Luis Eduardo Muñoz Avila</strong>, estudiante de la materia
+          <span>Desarrollo de Sistemas Digitales y Multimedia</span> en la
+          <strong>Universidad de Tecnología de Santander (UTS)</strong>, Bucaramanga.
+        </div>
+        <div class="sobre-p">
+          Este portafolio recoge los cinco proyectos desarrollados durante el primer corte del semestre 2025, donde exploré herramientas que van desde el diseño vectorial con Illustrator hasta la programación visual con Scratch y la inteligencia artificial generativa.
+        </div>
+        <div class="sobre-p">
+          Cada trabajo fue una oportunidad para aprender, experimentar y desarrollar habilidades fundamentales para el mundo digital de hoy.
+        </div>
+
+        <div class="ornamental-div">
+          <span>✦ ✦ ✦</span>
+        </div>
+
+        <div class="skills-block">
+          <div class="skills-lbl">Herramientas aprendidas</div>
+          <div class="skills-wrap">
+            <span class="sk"><span>Canva</span></span>
+            <span class="sk"><span>Scratch</span></span>
+            <span class="sk"><span>HTML</span></span>
+            <span class="sk"><span>Cap Cut</span></span>
+            <span class="sk"><span>PowerPoint</span></span>
+            <span class="sk"><span>Adobe Illustrator</span></span>
+            <span class="sk"><span>IA Generativa</span></span>
+            <span class="sk"><span>Multimedia</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-panel">
+        <div class="info-card">
+          <div class="info-lbl">Datos académicos</div>
+          <div class="dato"><span class="dato-l">Nombre</span><span class="dato-v">Luis Eduardo Muñoz Avila</span></div>
+          <div class="dato"><span class="dato-l">Institución</span><span class="dato-v">UTS — Bucaramanga</span></div>
+          <div class="dato"><span class="dato-l">Materia</span><span class="dato-v">Des. Sistemas Digitales y Multimedia</span></div>
+          <div class="dato"><span class="dato-l">Corte</span><span class="dato-v">Primero · 2025</span></div>
+          <div class="dato"><span class="dato-l">Proyectos</span><span class="dato-v gold">05 completados</span></div>
+        </div>
+        <div class="monogram">
+          <div class="monogram-inner">L · E · M</div>
+          <div class="monogram-sub">Luis Eduardo Muñoz</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Luis Eduardo Muñoz Avila &ensp;·&ensp; Universidad de Tecnología de Santander &ensp;·&ensp; Desarrollo de Sistemas Digitales y Multimedia</p>
+  <div class="footer-sig">L.E.M.A</div>
+</footer>
+
+<script>
+  const cur = document.getElementById('cur');
+  const ring = document.getElementById('cur-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function anim(){
+    cur.style.left=mx+'px'; cur.style.top=my+'px';
+    rx+=(mx-rx)*.15; ry+=(my-ry)*.15;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(anim);
+  })();
+
+  function showPage(id,btn){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.getElementById('page-'+id).classList.add('active');
+    if(btn) btn.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+</script>
+
+</body>
+</html>
